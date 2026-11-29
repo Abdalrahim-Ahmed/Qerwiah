@@ -80,8 +80,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '36 × 28 × 14 cm',
     name: {
-      ar: 'نفحة من القداسة وروح التراث',
-      en: 'Al-Deira Heritage Tote',
+      ar: 'شنطة بتصميم الزخارف الإسلامية',
+      en: 'Bag with Islamic Ornamentation',
     },
     shortDescription: {
       ar: 'نسيج متقن من ألياف الموز الطبيعية مع مقابض وقاعدة من الجلد الطبيعي العنّابي.',
@@ -116,8 +116,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '24 × 19 × 8 cm',
     name: {
-      ar: 'روح الصحراء',
-      en: 'Nile Bank Crossbody',
+      ar: 'كلاتش بتصميم القطط المصرية',
+      en: 'Clutch with Ancient Egyptian Cats',
     },
     shortDescription: {
       ar: 'تصميم سرجي ناعم يمزج دفء الغطاء الجلدي العنّابي مع ملمس ألياف الموز المنسوجة.',
@@ -152,8 +152,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '11.5 × 9.5 × 1.8 cm',
     name: {
-      ar: 'أنوبيس',
-      en: 'Fayoum Woven Bifold Wallet',
+      ar: 'شنطة بتصميم أنوبيس',
+      en: 'Anubis Design Bag',
     },
     shortDescription: {
       ar: 'محفظة وحاملة بطاقات فاخرة بتطعيم دقيق من ألياف الموز داخل إطار جلد طبيعي.',
@@ -188,8 +188,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '26 × 16 × 6 cm',
     name: {
-      ar: 'سفيفة',
-      en: 'Oasis Braided Clutch',
+      ar: 'شنطة بتصميم النسيج اليدوي',
+      en: 'Bag with Natural Handwoven Design',
     },
     shortDescription: {
       ar: 'حقيبة سهرة مضفّرة بجدائل ألياف الموز الذهبية وحواف جلدية بلون الزيتون والعنّابي.',
@@ -224,8 +224,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '29 × 22 × 11 cm',
     name: {
-      ar: 'جعران',
-      en: 'Senoures Courtyard Satchel',
+      ar: 'كلاتش بتصميم رمز الخلود',
+      en: 'Clutch with the Symbol of Eternity',
     },
     shortDescription: {
       ar: 'هيكل كلاسيكي متماسك بمقبض علوي مزدوج وخياطة جلدية متشابكة تحيط بلوح النسيج.',
@@ -260,8 +260,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '10.5 × 7.5 × 0.8 cm',
     name: {
-      ar: 'اللوتس',
-      en: 'Al-Karmah Slim Cardholder',
+      ar: 'محفظة بتصميم شجرة الحياة',
+      en: 'Wallet with Tree of Life Design',
     },
     shortDescription: {
       ar: 'تصميم خفيف للاستخدام اليومي يجمع بين نعومة الجلد المدبوغ وملمس الألياف الحريرية.',
@@ -296,8 +296,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '',
     name: {
-      ar: 'بنت الصعيد',
-      en: 'Eye of Horus Clutch',
+      ar: 'محفظة بتصميم المرأة المصرية',
+      en: 'Wallet with Egyptian Woman Design',
     },
     shortDescription: {
       ar: 'كلتش مسائي يستحضر رموز مصر القديمة في قطعة ذات حضور هادئ.',
@@ -326,8 +326,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '',
     name: {
-      ar: 'ابن الأرض',
-      en: 'Nile Banner Cardholder',
+      ar: 'محفظة بتصميم رجل الصعيد',
+      en: 'Wallet with Upper Egyptian Man Design',
     },
     shortDescription: {
       ar: 'حافظة بطاقات تحمل ألوان النهر وتفاصيل مستوحاة من ذاكرة المكان.',
@@ -356,8 +356,8 @@ export const INITIAL_PRODUCTS = [
     currency: PRODUCT_CURRENCY,
     dimensions: '',
     name: {
-      ar: 'عين حورس',
-      en: 'Fayoum Palm Wallet',
+      ar: 'محفظة بتصميم عين حورس',
+      en: 'Wallet with Eye of Horus Design',
     },
     shortDescription: {
       ar: 'محفظة صغيرة تحتفي بظلال النخيل وواحات الفيوم.',

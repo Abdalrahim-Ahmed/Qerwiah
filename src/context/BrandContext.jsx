@@ -24,7 +24,7 @@ const STORAGE_KEYS = {
   favorites: 'alqerwiah_favorites',
 };
 
-const CATALOG_DATA_VERSION = '2026-11-29-v4';
+const CATALOG_DATA_VERSION = '2026-11-29-v6';
 
 const OWNER_ADMIN_ID = 'admin-founder-1';
 const OWNER_EMAIL = 'hager.tayea1810@gmail.com';
