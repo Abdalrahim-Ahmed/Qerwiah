@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useBrand } from '../context/BrandContext';
+import { useSEO } from '../hooks/useSEO';
 
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import { ProductCard } from '../components/ProductCard';
@@ -8,9 +9,36 @@ import { ProductsEmptyState } from '../components/ProductsEmptyState';
 
 export const ProductsPage = () => {
   const { t, language, products } = useBrand();
+  const isAr = language === 'ar';
   const [filter, setFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  useSEO({
+    lang: language,
+    title: isAr
+      ? 'مجموعة قروية – حقائب ومحافظ تراثية مصنوعة يدوياً'
+      : 'Qerwiah Collection – Handcrafted Heritage Bags & Wallets',
+    description: isAr
+      ? 'تصفحي مجموعة قروية الكاملة من الحقائب والمحافظ الفاخرة المصنوعة يدوياً من ألياف الموز الطبيعية والجلد المصري الأصيل.'
+      : 'Browse the full Qerwiah collection of handcrafted heritage bags and wallets made from natural banana fibers and genuine Egyptian leather.',
+    canonical: 'https://qerwiah.com/products',
+    ogImage: 'https://qerwiah.com/src/assets/images/bag_tote_signature_1795087225085.jpg',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: isAr ? 'مجموعة قروية' : 'Qerwiah Collection',
+      description: isAr
+        ? 'حقائب ومحافظ تراثية مصنوعة يدوياً'
+        : 'Handcrafted heritage bags and wallets',
+      url: 'https://qerwiah.com/products',
+      provider: {
+        '@type': 'Organization',
+        name: 'Qerwiah – قروية',
+        url: 'https://qerwiah.com',
+      },
+    },
+  });
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -27,7 +55,10 @@ export const ProductsPage = () => {
 
     const query = normalize(searchQuery);
     return products.filter((product) => {
-      const matchesCategory = filter === 'all' || product.category === filter;
+      const matchesCategory =
+        filter === 'all' ||
+        product.category === filter ||
+        (filter === 'clutch' && product.category === 'clutches');
       if (!matchesCategory) return false;
       if (!query) return true;
 
@@ -55,6 +86,7 @@ export const ProductsPage = () => {
     { key: 'all', label: t.productsPage.filters.all },
     { key: 'bags', label: t.productsPage.filters.bags },
     { key: 'wallets', label: t.productsPage.filters.wallets },
+    { key: 'clutch', label: t.productsPage.filters.clutch },
   ];
 
   return (
