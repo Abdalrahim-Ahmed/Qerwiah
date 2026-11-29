@@ -24,6 +24,7 @@ export const Footer = () => {
                   alt="قروية"
                   width={410}
                   height={157}
+                  loading="lazy"
                   className="h-9 sm:h-11 w-auto max-h-full object-contain select-none"
                   draggable={false}
                 />
@@ -33,6 +34,7 @@ export const Footer = () => {
                   alt="Qerwiah"
                   width={468}
                   height={135}
+                  loading="lazy"
                   className="h-9 sm:h-11 w-auto max-h-full object-contain select-none"
                   draggable={false}
                 />

@@ -7,11 +7,9 @@ import { useBrand } from '../context/BrandContext';
 import { HeritageImage } from './HeritageImage';
 import { LiquidButton } from './LiquidButton';
 import { FavoriteButton } from './FavoriteButton';
-import { formatProductPrice } from '../utils/productFormatters';
 
 export const ProductDetailModal = ({ product, onClose }) => {
   const { language, t, getProductWhatsAppLink } = useBrand();
-  const displayPrice = formatProductPrice(product?.price);
   const galleryImages = product?.detailImages?.filter(Boolean)
     ?? (product?.image ? [product.image] : []);
   const galleryKey = JSON.stringify([product?.id, galleryImages]);
@@ -155,21 +153,6 @@ export const ProductDetailModal = ({ product, onClose }) => {
                   <h2 className="text-3xl sm:text-4xl font-semibold text-[#4B0011] leading-tight">
                     {product.name[language]}
                   </h2>
-                  <p className="mt-2 text-base font-medium text-[#8A8861] tabular-nums">
-                    {displayPrice ? (
-                      <>
-                        <span className="text-sm text-[#2A0E14]/65">
-                          {t.productsPage.priceLabel}:
-                        </span>
-                        {' '}
-                        <span dir="ltr" className="inline-block tabular-nums">
-                          {displayPrice}
-                        </span>
-                      </>
-                    ) : (
-                      t.productsPage.priceInquiry
-                    )}
-                  </p>
                 </header>
 
                 <section className="mt-8">

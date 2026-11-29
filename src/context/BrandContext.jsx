@@ -24,7 +24,7 @@ const STORAGE_KEYS = {
   favorites: 'alqerwiah_favorites',
 };
 
-const CATALOG_DATA_VERSION = '2026-11-27-v1';
+const CATALOG_DATA_VERSION = '2026-11-28-v2';
 
 const OWNER_ADMIN_ID = 'admin-founder-1';
 const OWNER_EMAIL = 'hager.tayea1810@gmail.com';
@@ -160,6 +160,7 @@ function loadProducts() {
       ...product,
       ...(needsCatalogSync
         ? {
+            category: initialProduct.category,
             price: initialProduct.price,
             name: {
               ...(product.name || initialProduct.name),
@@ -521,18 +522,11 @@ export const BrandProvider = ({ children }) => {
       typeof product.name === 'object'
         ? product.name[lang] || product.name.ar || product.name.en || ''
         : product.name || '';
-    const productId = product.id || '';
 
-    // Each field on its own line, blank line between every block.
-    // Label and value are on separate lines so nothing sits side-by-side.
-    return [
-      'السلام عليكم،',
-      'أود الاستفسار عن هذا المنتج:',
-      `اسم المنتج:\n${productName}`,
-      `رقم المنتج (ID):\n${productId}`,
-      'هل يمكن معرفة المزيد من التفاصيل عنه؟',
-      'وشكرًا لكم.',
-    ].join('\n\n');
+    if (lang === 'ar') {
+      return `مرحبًا، أود الاستفسار عن سعر منتج ${productName} من قروية.`;
+    }
+    return `Hello, I would like to inquire about the price of ${productName} from Qerwiah.`;
   };
 
   const getProductWhatsAppLink = (product, lang = language) => {

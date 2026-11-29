@@ -3,7 +3,7 @@ import { Clock, MessageCircle } from 'lucide-react';
 import { useBrand } from '../context/BrandContext';
 import { HeritageImage } from './HeritageImage';
 import { FavoriteButton } from './FavoriteButton';
-import { formatProductPrice, getProductCraftingTime } from '../utils/productFormatters';
+import { getProductCraftingTime } from '../utils/productFormatters';
 
 export const ProductCard = ({
   product,
@@ -18,7 +18,6 @@ export const ProductCard = ({
   const firstImage = product.detailImages?.[0] || product.image;
   const secondImage = product.detailImages?.[1];
   const craftingTime = getProductCraftingTime(product, language, t);
-  const displayPrice = formatProductPrice(product?.price);
 
   const cardBody = (
     <>
@@ -68,18 +67,9 @@ export const ProductCard = ({
               </span>
             )}
           </div>
-          <p className="mt-1 text-lg font-medium text-olive tabular-nums">
-            {displayPrice ? (
-              <span dir="ltr" className="inline-block tabular-nums">
-                {displayPrice}
-              </span>
-            ) : (
-              t.productsPage.priceInquiry
-            )}
-          </p>
         </div>
 
-        <div className="pt-4 border-t border-[#4B0011]/10 flex items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#4B0011]/10 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onSelect(product)}

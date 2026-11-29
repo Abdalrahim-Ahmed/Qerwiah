@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useBrand } from '../context/BrandContext';
 import { HeritageImage } from '../components/HeritageImage';
 import { LiquidButton } from '../components/LiquidButton';
+import { useSEO } from '../hooks/useSEO';
 import aboutImageOne from '../assets/images/about_image_one.jpeg';
 import aboutImageTwo from '../assets/images/about_image_two.jpeg';
 import aboutImageThree from '../assets/images/about_image_three.jpeg';
@@ -13,8 +14,21 @@ const STAGE_IMAGES = [
 ];
 
 export const AboutPage = () => {
-  const { t } = useBrand();
+  const { t, language } = useBrand();
   const prefersReduced = useReducedMotion();
+  const isAr = language === 'ar';
+
+  useSEO({
+    lang: language,
+    title: isAr
+      ? 'قصتنا – قروية | إرث الحرفة المصرية'
+      : 'Our Story – Qerwiah | Egyptian Craft Heritage',
+    description: isAr
+      ? 'اكتشفي حكاية قروية، العلامة المصرية التراثية التي تُعيد إحياء الحرف اليدوية الريفية عبر حقائب ومحافظ معاصرة من ألياف الموز والجلد الطبيعي.'
+      : 'Discover the story of Qerwiah, the Egyptian heritage brand bringing rural handcraft traditions back to life through contemporary bags and wallets of banana fiber and genuine leather.',
+    canonical: 'https://qerwiah.com/about',
+    ogImage: 'https://qerwiah.com/src/assets/images/about_image_one.jpeg',
+  });
 
   return (
     <div className="relative overflow-hidden">

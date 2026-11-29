@@ -15,6 +15,7 @@ import { LiquidButton } from '../components/LiquidButton';
 import { HeritageImage } from '../components/HeritageImage';
 import { BrandedDropdown } from '../components/BrandedDropdown';
 import { CalendarDatePicker } from '../components/CalendarDatePicker';
+import { useSEO } from '../hooks/useSEO';
 import customDesignHero from '../assets/images/custom_design_hero.jpeg';
 
 const MAX_IMAGES = 5;
@@ -77,9 +78,22 @@ function fileToThumbnail(file) {
 export const CustomDesign = () => {
   const { t, language, getWhatsAppLink, submitCustomRequest } = useBrand();
   const c = t.customDesign;
+  const isAr = language === 'ar';
   const prefersReduced = useReducedMotion();
   const formRef = useRef(null);
   const fileInputRef = useRef(null);
+
+  useSEO({
+    lang: language,
+    title: isAr
+      ? 'تصميم خاص – قروية | اطلبي قطعتك الفريدة'
+      : 'Custom Design – Qerwiah | Order Your Unique Handcrafted Piece',
+    description: isAr
+      ? 'اطلبي تصميم قطعة حصرية من قروية. شاركينا فكرتك وسنحوّلها إلى حقيبة أو محفظة يدوية فريدة من ألياف الموز الطبيعية والجلد المدبوغ نباتياً.'
+      : 'Order a one-of-a-kind custom piece from Qerwiah. Share your vision and our artisans will handcraft it in natural banana fiber and vegetable-tanned leather, made exclusively for you.',
+    canonical: 'https://qerwiah.com/custom-design',
+    ogImage: 'https://qerwiah.com/src/assets/images/custom_design_hero.jpeg',
+  });
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [images, setImages] = useState([]);

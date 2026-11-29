@@ -3,10 +3,23 @@ import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, Facebook, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { useBrand } from '../context/BrandContext';
 import { LiquidButton } from '../components/LiquidButton';
+import { useSEO } from '../hooks/useSEO';
 
 export const ContactPage = () => {
   const { t, settings, language, getWhatsAppLink, submitInquiry } = useBrand();
   const prefersReduced = useReducedMotion();
+  const isAr = language === 'ar';
+
+  useSEO({
+    lang: language,
+    title: isAr
+      ? 'تواصل معنا – قروية | ورشة الحرف اليدوية المصرية'
+      : 'Contact Qerwiah – Egyptian Artisan Atelier',
+    description: isAr
+      ? 'تواصلي مع فريق قروية للاستفسار عن المنتجات أو التعاون الثقافي أو التصميم الخاص. نرد على استفساراتك عبر واتساب والبريد الإلكتروني.'
+      : 'Reach Qerwiah\u2019s atelier team for product inquiries, custom design requests, or cultural collaborations. Connect with us via WhatsApp or email.',
+    canonical: 'https://qerwiah.com/contact',
+  });
 
   const [name, setName] = useState('');
   const [phoneOrEmail, setPhoneOrEmail] = useState('');

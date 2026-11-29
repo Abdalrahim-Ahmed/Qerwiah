@@ -33,6 +33,32 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      // Raise warning threshold since we now code-split aggressively
+      chunkSizeWarningLimit: 600,
+      rollupOptions: {
+        output: {
+          // Split large vendor libraries into separate cacheable chunks
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('motion') || id.includes('framer-motion')) {
+                return 'vendor-motion';
+              }
+              if (id.includes('react-router-dom') || id.includes('react-router') || id.includes('@remix-run')) {
+                return 'vendor-router';
+              }
+              if (id.includes('lucide-react')) {
+                return 'vendor-lucide';
+              }
+              if (id.includes('react-dom') || id.includes('react/')) {
+                return 'vendor-react';
+              }
+              return 'vendor';
+            }
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
@@ -42,3 +68,4 @@ export default defineConfig(() => {
     },
   };
 });
+
