@@ -48,8 +48,8 @@ export const HomePage = () => {
   });
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  // Exact Homepage Section Sequence. The decorative divider is rendered between every
-  // pair of main sections (Home page only); the global wavy line lives in App.jsx.
+  // Exact Homepage Section Sequence. Decorative dividers remain between the main
+  // sections, except the divider immediately after the Hero section.
   const sections = [
     <HeroSection />,
     <FeaturedProductsSection onSelectProduct={setSelectedProduct} />,
@@ -64,7 +64,7 @@ export const HomePage = () => {
     <div className="relative overflow-hidden">
       {sections.map((section, index) => (
         <Fragment key={index}>
-          {index > 0 && <SectionDivider />}
+          {index > 1 && <SectionDivider />}
           {section}
         </Fragment>
       ))}
