@@ -178,22 +178,22 @@ export const ProductDetailModal = ({ product, onClose }) => {
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-2 flex items-center gap-2.5">
                 <LiquidButton
                   href={getProductWhatsAppLink(product)}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="burgundy"
-                  className="w-full sm:w-auto"
+                  className="px-4! py-2.5! text-xs! sm:text-sm!"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#FEDEA3]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[#FEDEA3] shrink-0" aria-hidden="true" />
                   <span>{t.productsPage.inquireWhatsapp}</span>
                 </LiquidButton>
                 <FavoriteButton
                   variant="pill"
                   productId={product.id}
                   productName={product.name[language]}
-                  className="w-full sm:w-auto"
+                  className="px-4! py-2.5! text-xs! sm:text-sm!"
                 />
               </div>
             </div>
