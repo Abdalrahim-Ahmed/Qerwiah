@@ -24,7 +24,7 @@ const STORAGE_KEYS = {
   favorites: 'alqerwiah_favorites',
 };
 
-const CATALOG_DATA_VERSION = '2026-11-28-v2';
+const CATALOG_DATA_VERSION = '2026-11-29-v4';
 
 const OWNER_ADMIN_ID = 'admin-founder-1';
 const OWNER_EMAIL = 'hager.tayea1810@gmail.com';
@@ -151,9 +151,12 @@ function loadProducts() {
     const legacyImage = legacyProductImages.get(product.id);
     const isKnownLegacyDeiraImage = product.id === 'prod-deira-tote'
       && (product.image === LEGACY_DEIRA_SIGNATURE_IMAGE || product.image?.includes?.('bag_tote_signature'));
+    const isCustomUploadedImage = typeof product.image === 'string'
+      && product.image.startsWith('data:image/');
     const shouldReplaceLegacyImage = !product.image
       || product.image === legacyImage
-      || isKnownLegacyDeiraImage;
+      || isKnownLegacyDeiraImage
+      || !isCustomUploadedImage;
 
     return {
       ...initialProduct,

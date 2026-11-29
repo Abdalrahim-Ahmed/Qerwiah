@@ -1,5 +1,24 @@
 ﻿
 
+import product1Image1 from '../assets/images/products/product-1/image-1.jpg';
+import product1Image2 from '../assets/images/products/product-1/image-2.jpg';
+import product2Image1 from '../assets/images/products/product-2/image-1.jpg';
+import product2Image2 from '../assets/images/products/product-2/image-2.jpg';
+import product3Image1 from '../assets/images/products/product-3/image-1.jpg';
+import product3Image2 from '../assets/images/products/product-3/image-2.jpg';
+import product4Image1 from '../assets/images/products/product-4/image-1.jpg';
+import product4Image2 from '../assets/images/products/product-4/image-2.jpg';
+import product5Image1 from '../assets/images/products/product-5/image-1.jpg';
+import product5Image2 from '../assets/images/products/product-5/image-2.jpg';
+import product6Image1 from '../assets/images/products/product-6/image-1.jpg';
+import product6Image2 from '../assets/images/products/product-6/image-2.jpg';
+import product7Image1 from '../assets/images/products/product-7/image-1.jpg';
+import product7Image2 from '../assets/images/products/product-7/image-2.jpg';
+import product8Image1 from '../assets/images/products/product-8/image-1.jpg';
+import product8Image2 from '../assets/images/products/product-8/image-2.jpg';
+import product9Image1 from '../assets/images/products/product-9/image-1.jpg';
+import product9Image2 from '../assets/images/products/product-9/image-2.jpg';
+
 export const BRAND_IMAGES = {
   toteSignature: '/src/assets/images/pasted-product-bag.png',
   crossbodyNile: '/src/assets/images/bag_crossbody_nile_1795087228106.jpg',
@@ -13,42 +32,15 @@ export const BRAND_IMAGES = {
 };
 
 const PRODUCT_DETAIL_GALLERIES = [
-  [
-    new URL('../assets/images/products/product-1/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-1/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-2/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-2/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-3/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-3/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-4/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-4/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-5/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-5/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-6/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-6/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-7/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-7/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-8/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-8/image-2.jpg', import.meta.url).href,
-  ],
-  [
-    new URL('../assets/images/products/product-9/image-1.jpg', import.meta.url).href,
-    new URL('../assets/images/products/product-9/image-2.jpg', import.meta.url).href,
-  ],
+  [product1Image1, product1Image2],
+  [product2Image1, product2Image2],
+  [product3Image1, product3Image2],
+  [product4Image1, product4Image2],
+  [product5Image1, product5Image2],
+  [product6Image1, product6Image2],
+  [product7Image1, product7Image2],
+  [product8Image1, product8Image2],
+  [product9Image1, product9Image2],
 ];
 
 const DEIRA_TOTE_IMAGE = new URL(
@@ -115,7 +107,7 @@ export const INITIAL_PRODUCTS = [
   {
     id: 'prod-nile-crossbody',
     slug: 'nile-saddle-crossbody',
-    category: 'bags',
+    category: 'clutches',
     featured: true,
     image: PRODUCT_DETAIL_GALLERIES[1][0],
     detailImages: PRODUCT_DETAIL_GALLERIES[1],
@@ -151,7 +143,7 @@ export const INITIAL_PRODUCTS = [
   {
     id: 'prod-fayoum-wallet',
     slug: 'fayoum-bifold-wallet',
-    category: 'wallets',
+    category: 'bags',
     featured: true,
     image: PRODUCT_DETAIL_GALLERIES[2][0],
     detailImages: PRODUCT_DETAIL_GALLERIES[2],
@@ -187,7 +179,7 @@ export const INITIAL_PRODUCTS = [
   {
     id: 'prod-oasis-clutch',
     slug: 'oasis-braided-clutch',
-    category: 'clutches',
+    category: 'bags',
     featured: true,
     image: PRODUCT_DETAIL_GALLERIES[3][0],
     detailImages: PRODUCT_DETAIL_GALLERIES[3],
@@ -223,7 +215,7 @@ export const INITIAL_PRODUCTS = [
   {
     id: 'prod-senoures-satchel',
     slug: 'senoures-courtyard-satchel',
-    category: 'bags',
+    category: 'clutches',
     featured: false,
     image: PRODUCT_DETAIL_GALLERIES[4][0],
     detailImages: PRODUCT_DETAIL_GALLERIES[4],
@@ -295,7 +287,7 @@ export const INITIAL_PRODUCTS = [
   {
     id: 'prod-horus-clutch',
     slug: 'horus-evening-clutch',
-    category: 'clutches',
+    category: 'wallets',
     featured: false,
     image: PRODUCT_DETAIL_GALLERIES[6][0],
     detailImages: PRODUCT_DETAIL_GALLERIES[6],
